@@ -1,0 +1,391 @@
+@media print {
+
+  /* =========================
+     SEITENFORMAT / DRUCKSETUP
+  ========================= */
+  @page { size: A5 portrait; margin: 8mm; }
+
+  /* =========================
+     TYPO-SYSTEM (max. 3 Schriftgrößen)
+  ========================= */
+  :root{
+    --fs-base: 9pt;
+    --fs-mid: 10pt;
+    --fs-lg: 12pt;
+
+    --lh-base: 1.20;
+    --lh-tight: 1.15;
+    --lh-title: 1.18;
+
+    --gap-col: 4pt;
+    --gap-event: 3px;
+    --pad-event-v: 4px;
+    --pad-event-h: 3px;
+
+    --zebra: #dcdbdb;
+    --text: #111;
+  }
+
+  /* Basis-Typografie im Druck (global) */
+  html, body{
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: var(--text) !important;
+    font-family: inherit !important;
+
+    font-size: var(--fs-base) !important;
+    line-height: var(--lh-base) !important;
+
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* =========================
+     DIVI RESET (sicher / "safe")
+  ========================= */
+  #page-container, #et-main-area, #main-content,
+  .et_pb_section, .et_pb_row, .et_pb_column, .container{
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* =========================
+     NEU: Cover/Hero/Images ausblenden -> Print startet direkt mit der Liste
+  ========================= */
+  #main-content .et_pb_image,
+  #main-content .et_pb_slider,
+  #main-content .et_pb_fullwidth_header,
+  #main-content .et_pb_post_title,
+  #main-content .et_pb_video,
+  #main-content .et_pb_gallery{
+    display: none !important;
+  }
+
+  /* DIVI-Module ausblenden, die NICHT zur Eventliste gehören */
+  #main-content .et_pb_text,
+  #main-content .et_pb_button_module_wrapper{
+    display: none !important;
+  }
+
+  /* =========================
+     HEADER / FOOTER / UI AUSBLENDEN
+  ========================= */
+  header, footer, nav,
+  #main-header, #top-header,
+  .evo_cal_above, .evo_search_bar,
+  .evo_filter, .eventon_sorting_section,
+  .evo_month_title, .evo_months,
+  .evo_arrows, .evo_lightbox,
+  .evo_popup, .evo_map,
+  .evo_social, .evo_share{
+    display: none !important;
+  }
+
+  /* "Back to top" / Pfeile / Overlays entfernen */
+  .et_pb_scroll_top,
+  #scroll-to-top, .scroll-to-top, .back-to-top,
+  .evo_totop, .evo_to_top, .evo_gototop, .evo_back_to_top,
+  .evo_scrollToTop, .evo-scroll-to-top,
+  .evo_up, .evo-up{
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+
+  /* ACCESSIBILITY + FLOATING ICONS (nur Print) */
+  [style*="position:fixed"],
+  [style*="position: fixed"],
+  [style*="position:sticky"],
+  [style*="position: sticky"]{
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+
+  easy-speech, translation-select,
+  #easy-speech-btn,
+  .simpleCont, .eyeAbleContrastSkip,
+  .langSelect, .langSelector,
+  .worldSelectBtn,
+  .dropdown-options, #langOptions,
+  #white-circle-container{
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+  easy-speech *, translation-select *{ display:none !important; }
+
+  .evo_fab, .evo_fab_btn,
+  .evo_floatbox, .evo_float, .evo_floater,
+  .evo_float_btn, .evo_floatbar,
+  .evcal_close, .evcal_btn, .evocard_close{
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+
+  .evoa-trigger, .evoa_btn, .evo_access,
+  .evo_accessibility, .accessibility, .accessibility-btn{
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+
+  /* =========================
+     NEU: Linie rechts entfernen (kommt vom Wrapper / Shadow)
+     + stabile 100% Breite gegen Subpixel-Seams
+  ========================= */
+  #evcal_list,
+  .ajde_evcal_calendar,
+  .eventon_main_section,
+  .eventon_events_list{
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-right: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+
+    background: #fff !important;
+    box-sizing: border-box !important;
+  }
+
+  /* auch alle Kinder: kein Border/Shadow */
+  #evcal_list * ,
+  .ajde_evcal_calendar * ,
+  .eventon_main_section * ,
+  .eventon_events_list *{
+    border-right: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Chrome/PDF Subpixel-Hairline Kill */
+  .eventon_events_list{
+    transform: translateZ(0) !important;
+  }
+
+  /* =========================
+     BILDER KOMPLETT ENTFERNEN
+  ========================= */
+  #evcal_list img,
+  .eventon_list_event img,
+  .evcal_evdata_img,
+  .evot_event_img,
+  .evo_image,
+  .evo_event_image,
+  .evo_eventtop_image,
+  .eventon_list_event .evo_metarow_img,
+  .eventon_list_event .evoet_c1,
+  .eventon_list_event .ev_ftImg{
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    max-width: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    background-image: none !important;
+  }
+
+  /* Background-Images entfernen */
+  #evcal_list .eventon_list_event *,
+  #evcal_list .eventon_list_event .evcal_list_a,
+  #evcal_list .eventon_list_event .evcal_desc,
+  #evcal_list .eventon_list_event .evot_dayblock{
+    background-image: none !important;
+  }
+
+  /* Linien / Deko / Shadows entfernen */
+  .eventon_list_event,
+  .eventon_list_event *,
+  .evcal_list_a,
+  .evcal_desc,
+  .desc_trig_outter{
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+  .eventon_list_event::before,
+  .eventon_list_event::after{
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Umbruch + Abstände */
+  .eventon_list_event{
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+
+    margin: 0 0 var(--gap-event) 0 !important;
+    padding: var(--pad-event-v) var(--pad-event-h) !important;
+
+    background: #fff !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Zebra */
+  .eventon_events_list .eventon_list_event:nth-of-type(even){
+    background: var(--zebra) !important;
+  }
+
+  /* Core Grid */
+  .eventon_list_event .evcal_list_a{
+    display: grid !important;
+    grid-template-columns: auto 1fr !important;
+    column-gap: var(--gap-col) !important;
+    align-items: start !important;
+
+    padding: 2pt 2pt !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  /* Date block */
+  .eventon_list_event .evot_dayblock.evcal_cblock{
+    grid-column: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-block !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+    background: transparent !important;
+  }
+
+  .eventon_list_event .evot_dayblock .day,
+  .eventon_list_event .evot_dayblock .evo_day{
+    display: none !important;
+  }
+
+  .eventon_list_event .evot_dayblock .date,
+  .eventon_list_event .evot_dayblock .evo_date,
+  .eventon_list_event .evot_dayblock .month,
+  .eventon_list_event .evot_dayblock .evo_month{
+    display: inline-block !important;
+    font-size: var(--fs-base) !important;
+    font-weight: 600 !important;
+    line-height: 1.10 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Content */
+  .eventon_list_event .evcal_desc{
+    grid-column: 2 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    background: transparent !important;
+  }
+
+  .eventon_list_event .desc_trig_outter{
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Einheitliche Abstände */
+  .eventon_list_event .evcal_event_title,
+  .eventon_list_event .evcal_event_subtitle,
+  .eventon_list_event .evoet_time_expand,
+  .eventon_list_event .evoet_location,
+  .eventon_list_event .evcal_event_types,
+  .eventon_list_event .evoet_eventtypes,
+  .eventon_list_event .evoet_cmf{
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: var(--fs-base) !important;
+    line-height: var(--lh-tight) !important;
+  }
+
+  /* Titel (LARGE) */
+  .eventon_list_event .evcal_event_title{
+    margin-bottom: 1pt !important;
+    font-size: var(--fs-lg) !important;
+    font-weight: 600 !important;
+    line-height: var(--lh-title) !important;
+    text-transform: uppercase !important;
+  }
+
+  /* Untertitel (MID) */
+  .eventon_list_event .evcal_event_subtitle{
+    margin-bottom: 1pt !important;
+    font-size: var(--fs-mid) !important;
+    font-weight: 600 !important;
+    line-height: var(--lh-tight) !important;
+  }
+
+  /* Zeit + Ort (BASE) */
+  .eventon_list_event .evoet_time_expand,
+  .eventon_list_event .evoet_location{
+    display: block !important;
+    margin-top: 1pt !important;
+    font-size: var(--fs-base) !important;
+    font-weight: 600 !important;
+    line-height: var(--lh-tight) !important;
+  }
+
+  .eventon_list_event .evcal_time,
+  .eventon_list_event .evcal_location{
+    display: inline !important;
+    font-size: var(--fs-base) !important;
+    font-weight: 600 !important;
+    line-height: var(--lh-tight) !important;
+    white-space: normal !important;
+  }
+
+  .eventon_list_event .evcal_time i,
+  .eventon_list_event .evcal_location i{
+    margin-right: 1pt !important;
+  }
+
+  /* Kategorie + Eintritt (BASE) */
+  .eventon_list_event .evcal_event_types,
+  .eventon_list_event .evoet_eventtypes,
+  .eventon_list_event .evoet_cmf{
+    display: inline !important;
+    font-size: var(--fs-base) !important;
+    font-weight: 500 !important;
+    line-height: 1.10 !important;
+    opacity: 0.95 !important;
+  }
+
+  .eventon_list_event .evoet_eventtypes{
+    margin-right: 1pt !important;
+  }
+
+  .eventon_list_event .evoet_eventtypes em,
+  .eventon_list_event .evoet_cmf em{
+    font-style: normal !important;
+    line-height: 1 !important;
+  }
+
+  .eventon_list_event .evoet_eventtypes em i,
+  .eventon_list_event .evoet_cmf em i{
+    font-style: normal !important;
+    font-weight: 600 !important;
+    margin-right: 1pt !important;
+    line-height: 1 !important;
+  }
+
+  /* Organizer ausblenden */
+  .eventon_list_event .evcal_organizer,
+  .eventon_list_event .evcal_oganizer{
+    display: none !important;
+  }
+
+  /* Links */
+  a, a:visited{
+    color: var(--text) !important;
+    text-decoration: none !important;
+  }
+}
